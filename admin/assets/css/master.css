@@ -1,0 +1,41 @@
+/*------------------------------------------------------------------
+[Master Stylesheet]
+
+Project:	Powerman
+Version:	1.0
+Assigned to:	WebNik
+Primary use:	Powerman
+-------------------------------------------------------------------*/
+
+/* FONTS*/
+@import url(https://fonts.googleapis.com/css?family=Lato:300,400,900,400italic|Roboto+Condensed:400,700);
+@import url('../fonts/font-awesome/css/font-awesome.min.css');
+@import url('../fonts/simple/simple-line-icons.css');
+@import url('../fonts/flaticon/flaticon.css');
+
+/* PLUGIN CSS */
+@import url('../plugins/bootstrap/css/bootstrap.css');
+@import url('../plugins/isotope/isotope.css');
+@import url('../plugins/owl-carousel/owl.carousel.css');
+@import url('../plugins/owl-carousel/owl.transitions.css');
+@import url('../plugins/owl-carousel/owl.theme.css');
+@import url('../plugins/prettyphoto/css/prettyPhoto.css');
+@import url('../plugins/yamm/yamm.css');
+@import url('../plugins/loader/css/loader.css');
+@import url('../plugins/datetimepicker/jquery.datetimepicker.css');
+/*@import url('../plugins/animate/animate.css');*/
+@import url('../plugins/validation/validation-2.2.min.css');
+@import url('../plugins/slider-pro/dist/css/slider-pro.css');
+@import url('../plugins/hover-effect-ideas/css/set1.css');
+@import url('../plugins/ihover/src/ihover.css');
+
+
+/* MAIN CSS */
+@import url('theme.css');
+@import url('sections.css');
+@import url('sidebar.css');
+@import url('blog.css');
+@import url('responsive.css');
+@import url('color.css');
+/*@import url('debugging.css');*/
+
