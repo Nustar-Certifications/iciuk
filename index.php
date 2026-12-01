@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -56,7 +56,7 @@
         <div class="container">
           <div class="row">
             <div class="col-xs-12">
-              <div class="header-main__inner clearfix"> <a class="header__logo" href="index.php"><span class="header__logo-brand"><span class="header__logo-text">INTERNATIONAL CERTIFICATION &amp; INSPECTION UK</span><span class="header__logo-tagline">Unity of Global Quality Services</span></span></a>
+              <div class="header-main__inner clearfix"> <a class="header__logo" href="./"><span class="header__logo-brand"><span class="header__logo-text">INTERNATIONAL CERTIFICATION &amp; INSPECTION UK</span><span class="header__logo-tagline">Unity of Global Quality Services</span></span></a>
                 <div class="header-contacts"> <span class="header-contacts__item">   </span> </span> <span class="header-contacts__item"> <i class="icon icon-envelope-open"></i> <span class="header-contacts__inner"> <span class="header-contacts__title">email us</span> <a class="header-contacts__info" href="javascript:void(0);">info@ici-uk.co</a> </span> </span> </div>
               </div>
             </div>
@@ -74,7 +74,7 @@
             <div class="top-nav">
             <div id='cssmenu'>
   <ul>
-    <li><a href='index.php'><span>HOME</span></a></li>
+    <li><a href='./'><span>HOME</span></a></li>
     <li><a href='about_us.php'><span>ABOUT US</span></a></li>
       <li><a href='Accreditation.php'><span>ACCREDITATION</span></a></li>
     <li class='active has-sub'><a href='#'><span>SERVICES</span></a>
@@ -521,31 +521,11 @@
         <!-- end section__inner --> 
       </div>
       <!-- end footer-main -->
-      
-      <form class="footer-form" action="#">
+<div class="copyright border-top">
         <div class="container">
           <div class="row">
             <div class="col-xs-12">
-              <div class="footer-form__title-group">
-                <div class="footer__title">newsletter</div>
-                <div class="decor-1 decor-1_mod-c"></div>
-              </div>
-              <input class="form-control" type="text" placeholder="your Email address" required>
-              <button class="btn btn-default btn-second btn-effect">SUBSCRIBE</button>
-            </div>
-            <!-- end col --> 
-          </div>
-          <!-- end row --> 
-        </div>
-        <!-- end container -->
-      </form>
-      <!-- end footer-form -->
-      
-      <div class="copyright border-top">
-        <div class="container">
-          <div class="row">
-            <div class="col-xs-12">
-              <div class="text-center">  © International Certification & Inspection UK. 2016  All rights reserved.  <a href="javascript:void(0);"></a></div>
+              <div class="text-center">  © International Certification & Inspection UK. 2026  All rights reserved.  <a href="javascript:void(0);"></a></div>
             </div>
           </div>
         </div>

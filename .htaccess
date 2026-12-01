@@ -24,9 +24,41 @@
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteRule ^index\.html$ index.php [R=301,L,NC]
-  RewriteRule ^([^./]+)\.html$ $1.php [R=301,L,NC]
-  RewriteRule ^UL_MARKING1\.html$ UL_MARKING.php [R=301,L,NC]
+
+  # Open site at domain only (not /index.php)
+  RewriteCond %{HTTP_HOST} ^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+  RewriteCond %{THE_REQUEST} \s/+iciuk/index\.php[\s?] [NC]
+  RewriteRule ^index\.php$ /iciuk/ [R=301,L]
+
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+  RewriteCond %{THE_REQUEST} \s/+index\.php[\s?] [NC]
+  RewriteRule ^index\.php$ / [R=301,L]
+
+  # Hide .php in the address bar (GET only; keeps POST forms working)
+  RewriteCond %{THE_REQUEST} !\s/\S*index\.php[\s?] [NC]
+  RewriteCond %{THE_REQUEST} \s/+[^\s?]+\.php[\s?] [NC]
+  RewriteCond %{REQUEST_METHOD} =GET
+  RewriteRule ^(.+)\.php$ $1 [R=301,L,NE]
+
+  # Home URL: site root only (no /index)
+  RewriteCond %{HTTP_HOST} ^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+  RewriteRule ^index/?$ /iciuk/ [R=301,L]
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+  RewriteRule ^index/?$ / [R=301,L]
+
+  # Extensionless URLs -> actual .php files
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}\.php -f
+  RewriteRule ^(.*)$ $1.php [L,QSA]
+
+  # Legacy .html bookmarks
+  RewriteCond %{HTTP_HOST} ^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+  RewriteRule ^index\.html$ /iciuk/ [R=301,L,NC]
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+  RewriteRule ^index\.html$ / [R=301,L,NC]
+  RewriteRule ^([^./]+)\.html$ $1 [R=301,L,NC]
+  RewriteRule ^UL_MARKING1\.html$ UL_MARKING [R=301,L,NC]
 </IfModule>
 
 DirectoryIndex index.php index.html
