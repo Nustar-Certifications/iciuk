@@ -359,3 +359,71 @@
 .pagelogo ul li a{text-decoration:none; color:#333;}
 .pagelogo ul li a:hover{text-decoration:none; color:#0082c6;  }
 .certifications{font-size:15px; color:#0082c6; font-weight:800;}
+
+a.header__logo {
+    display: inline-block;
+    float: left;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    text-decoration: none;
+}
+
+a.header__logo:hover,
+a.header__logo:focus,
+a.header__logo:active {
+    border: none;
+    outline: none;
+    box-shadow: none;
+    text-decoration: none;
+}
+
+.header__logo-brand {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.header__logo-text {
+    display: block;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.header__logo-tagline {
+    display: block;
+    margin-top: 5px;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #fff;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+a.header__logo:hover .header__logo-text,
+a.header__logo:focus .header__logo-text,
+a.header__logo:hover .header__logo-tagline,
+a.header__logo:focus .header__logo-tagline {
+    color: #fff;
+    text-decoration: none;
+}
+
+@media (max-width: 991px) {
+    .header__logo-text {
+        font-size: 14px;
+        white-space: normal;
+    }
+
+    .header__logo-tagline {
+        font-size: 12px;
+        white-space: normal;
+    }
+}

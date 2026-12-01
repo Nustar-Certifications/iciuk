@@ -13,7 +13,6 @@ if(isset($_POST['contact'])){
     $MESSAGE_BODY .= "Contact Person :- ".$_POST["phone"]."<br>";
     $MESSAGE_BODY .= "Email :- ".$_POST["email"]."<br>";
     $MESSAGE_BODY .= "Mobile No. :- ".$_POST["mobile"]."<br>"; 
-    $MESSAGE_BODY .= "Registered Address :- ".$_POST["address"]."<br>";   
     $MESSAGE_BODY .= "Describe your requirement  :- ".$_POST["requirment"]."<br>"; 
     $MESSAGE_BODY .= "Number of Employees  :- ".$_POST["numberofemployees"]."<br>"; 
     $MESSAGE_BODY .= "Query  :- ".$_POST["query"]."<br>"; 
