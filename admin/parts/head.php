@@ -13,6 +13,10 @@
 <!-- AdminLTE Skins. Choose a skin from the css/skins
      folder instead of downloading all of them to reduce the load. -->
 <link rel="stylesheet" href="<?php echo base_url; ?>assets/admin/css/skins/_all-skins.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="<?php echo base_url; ?>assets/admin/css/iciuk-admin.css?v=5">
 
 
 <script src="<?php echo base_url;?>assets/admin/js/dialogs.js"></script>

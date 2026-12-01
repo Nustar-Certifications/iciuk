@@ -1,7 +1,6 @@
 <footer class="main-footer">
     <div class="pull-right hidden-xs">
-      <b>Version</b> 2.3.3
+      ISO certificate management
     </div>
-    <strong>Copyright &copy; 2014-2015 <a href="http://fivedesign.in/">FIVE DESIGN</a>.</strong> All rights
-    reserved.
+    <strong>ICI-UK</strong> Admin Panel
   </footer>

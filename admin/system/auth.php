@@ -27,4 +27,14 @@ function iciuk_upgrade_password_if_legacy(mysqli $con, int $adminId, string $sto
     $newHash = iciuk_hash_password($plain);
     require_once __DIR__ . '/db_stmt.php';
     iciuk_stmt_execute($con, 'UPDATE r_control SET password = ? WHERE id = ? LIMIT 1', 'si', [$newHash, $adminId]);
+
+    $check = iciuk_stmt_fetch_assoc(
+        $con,
+        'SELECT password FROM r_control WHERE id = ? LIMIT 1',
+        'i',
+        [$adminId]
+    );
+    if ($check === null || !password_verify($plain, (string) $check['password'])) {
+        iciuk_stmt_execute($con, 'UPDATE r_control SET password = ? WHERE id = ? LIMIT 1', 'si', [$stored, $adminId]);
+    }
 }

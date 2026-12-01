@@ -17,11 +17,17 @@ function iciuk_search_limit(string $value, int $max = 120): string
     return $value;
 }
 
+$deletedSql = '';
+$deletedCol = mysqli_query($con, "SHOW COLUMNS FROM r_certification LIKE 'deleted_at'");
+if ($deletedCol && mysqli_num_rows($deletedCol) > 0) {
+    $deletedSql = ' AND deleted_at IS NULL';
+}
+
 if (isset($_POST['certificationNumber']) && $_POST['certificationNumber'] !== '') {
     $certificationNumber = iciuk_search_limit((string) $_POST['certificationNumber']);
     $fetchData = iciuk_stmt_fetch_assoc(
         $con,
-        'SELECT * FROM r_certification WHERE certificationNumber = ? LIMIT 1',
+        'SELECT * FROM r_certification WHERE certificationNumber = ?' . $deletedSql . ' LIMIT 1',
         's',
         [$certificationNumber]
     );
@@ -34,7 +40,7 @@ if (isset($_POST['certificationNumber']) && $_POST['certificationNumber'] !== ''
     $companyName = iciuk_search_limit((string) $_POST['companyName']);
     $fetchData = iciuk_stmt_fetch_assoc(
         $con,
-        'SELECT * FROM r_certification WHERE companyName = ? LIMIT 1',
+        'SELECT * FROM r_certification WHERE companyName = ?' . $deletedSql . ' LIMIT 1',
         's',
         [$companyName]
     );

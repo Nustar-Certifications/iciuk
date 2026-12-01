@@ -1,0 +1,310 @@
+/* ICIUK admin login — brand: #0082c6, accent #f0b600 */
+
+:root {
+  --iciuk-primary: #0082c6;
+  --iciuk-primary-dark: #006499;
+  --iciuk-accent: #f0b600;
+  --iciuk-text: #1a1a2e;
+  --iciuk-muted: #6b7280;
+  --iciuk-input-bg: #f3f4f6;
+  --iciuk-card-bg: rgba(255, 255, 255, 0.92);
+  --iciuk-radius: 20px;
+  --iciuk-shadow: 0 24px 48px rgba(0, 82, 134, 0.12), 0 8px 16px rgba(0, 0, 0, 0.06);
+}
+
+.iciuk-login-page {
+  min-height: 100vh;
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--iciuk-text);
+  overflow-x: hidden;
+  position: relative;
+  background: linear-gradient(165deg, #b8e4f7 0%, #7ec8e8 35%, #0082c6 100%);
+}
+
+.iciuk-login-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 100%, rgba(255, 255, 255, 0.95) 0%, transparent 55%),
+    radial-gradient(circle at 50% 45%, transparent 0%, transparent 28%, rgba(255, 255, 255, 0.15) 28.5%, transparent 29%),
+    radial-gradient(circle at 50% 45%, transparent 0%, transparent 38%, rgba(255, 255, 255, 0.12) 38.5%, transparent 39%),
+    radial-gradient(circle at 50% 45%, transparent 0%, transparent 48%, rgba(255, 255, 255, 0.1) 48.5%, transparent 49%),
+    radial-gradient(circle at 50% 45%, transparent 0%, transparent 58%, rgba(255, 255, 255, 0.08) 58.5%, transparent 59%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.iciuk-login-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px 16px 48px;
+}
+
+.iciuk-login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--iciuk-card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--iciuk-radius);
+  box-shadow: var(--iciuk-shadow);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  padding: 36px 32px 40px;
+  text-align: center;
+}
+
+.iciuk-login-card-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 20px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(0, 130, 198, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--iciuk-primary);
+  font-size: 22px;
+}
+
+.iciuk-login-card h1 {
+  margin: 0 0 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--iciuk-text);
+}
+
+.iciuk-login-card .iciuk-login-subtitle {
+  margin: 0 0 28px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--iciuk-muted);
+  padding: 0 8px;
+}
+
+.iciuk-login-card .msg.login-box-msg {
+  margin-bottom: 16px;
+  padding: 0;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.iciuk-login-card form {
+  text-align: left;
+}
+
+.iciuk-field {
+  margin-bottom: 16px;
+}
+
+.iciuk-input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.iciuk-input-group .iciuk-field-icon {
+  position: absolute;
+  left: 16px;
+  color: #9ca3af;
+  font-size: 15px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.iciuk-input-group .form-control {
+  height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: var(--iciuk-input-bg);
+  padding-left: 44px;
+  padding-right: 44px;
+  font-size: 0.95rem;
+  color: var(--iciuk-text);
+  box-shadow: none;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.iciuk-input-group .form-control:focus {
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(0, 130, 198, 0.35);
+  outline: none;
+}
+
+.iciuk-input-group .form-control::placeholder {
+  color: #9ca3af;
+}
+
+.iciuk-input-group .password-toggle {
+  position: absolute;
+  right: 14px;
+  left: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  font-size: 16px;
+  line-height: 1;
+  padding: 4px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.iciuk-input-group .password-toggle:hover {
+  color: var(--iciuk-primary);
+}
+
+.iciuk-login-card .help-block.with-errors {
+  font-size: 0.8rem;
+  margin-top: 6px;
+}
+
+.iciuk-login-actions {
+  margin-top: 8px;
+}
+
+.iciuk-login-card .btn-iciuk-primary {
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--iciuk-primary) 0%, var(--iciuk-primary-dark) 100%);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 14px rgba(0, 130, 198, 0.35);
+}
+
+.iciuk-login-card .btn-iciuk-primary:hover,
+.iciuk-login-card .btn-iciuk-primary:focus {
+  color: #fff;
+  background: linear-gradient(135deg, var(--iciuk-primary-dark) 0%, #004d73 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 130, 198, 0.4);
+}
+
+.iciuk-login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 18px;
+}
+
+.iciuk-login-divider__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d1d5db 20%, #d1d5db 80%, transparent);
+}
+
+.iciuk-login-divider__text {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--iciuk-muted);
+  text-transform: lowercase;
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+}
+
+.iciuk-social-login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.iciuk-social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: #fff;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.04);
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.iciuk-social-btn:hover,
+.iciuk-social-btn:focus {
+  transform: translateY(-3px);
+  text-decoration: none;
+  outline: none;
+}
+
+.iciuk-social-btn--google:hover,
+.iciuk-social-btn--google:focus {
+  box-shadow: 0 8px 22px rgba(66, 133, 244, 0.28);
+  border-color: rgba(66, 133, 244, 0.35);
+}
+
+.iciuk-social-btn--facebook {
+  color: #1877f2;
+}
+
+.iciuk-social-btn--facebook:hover,
+.iciuk-social-btn--facebook:focus {
+  background: linear-gradient(145deg, #f0f6ff 0%, #fff 100%);
+  box-shadow: 0 8px 22px rgba(24, 119, 242, 0.28);
+  border-color: rgba(24, 119, 242, 0.35);
+  color: #1877f2;
+}
+
+.iciuk-social-btn--apple {
+  color: #1a1a1a;
+}
+
+.iciuk-social-btn--apple:hover,
+.iciuk-social-btn--apple:focus {
+  background: linear-gradient(145deg, #f5f5f7 0%, #fff 100%);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #000;
+}
+
+.iciuk-login-footer-note {
+  margin-top: 24px;
+  font-size: 0.8rem;
+  color: var(--iciuk-muted);
+}
+
+.iciuk-login-footer-note a {
+  color: var(--iciuk-primary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.iciuk-login-footer-note a:hover {
+  text-decoration: underline;
+}
+
+/* Override default AdminLTE grey login background */
+body.iciuk-login-page.login-page {
+  background: linear-gradient(165deg, #b8e4f7 0%, #7ec8e8 35%, #0082c6 100%);
+}
+
+@media (max-width: 480px) {
+  .iciuk-login-card {
+    padding: 28px 22px 32px;
+  }
+
+  .iciuk-social-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  .iciuk-social-login {
+    gap: 12px;
+  }
+}
