@@ -21,6 +21,8 @@ if (strlen($username) > 30) {
     exit();
 }
 
+iciuk_ensure_password_column($con);
+
 $row = iciuk_stmt_fetch_assoc(
     $con,
     'SELECT id, username, password FROM r_control WHERE username = ? LIMIT 1',
@@ -28,12 +30,21 @@ $row = iciuk_stmt_fetch_assoc(
     [$username]
 );
 
-if ($row === null || !iciuk_password_matches($row['password'], (string) $_POST['password'])) {
+$plainPassword = (string) $_POST['password'];
+
+if ($row === null || !iciuk_password_matches($row['password'], $plainPassword)) {
     echo json_encode(['status' => false, 'message' => 'Invalid username or password']);
     exit();
 }
 
-iciuk_upgrade_password_if_legacy($con, (int) $row['id'], $row['password'], (string) $_POST['password']);
+iciuk_repair_stored_password_if_needed($con, (int) $row['id'], $row['password'], $plainPassword);
+
+$storedForUpgrade = $row['password'];
+if (iciuk_password_is_broken_bcrypt($row['password'])) {
+    $storedForUpgrade = sha1($plainPassword);
+}
+
+iciuk_upgrade_password_if_legacy($con, (int) $row['id'], $storedForUpgrade, $plainPassword);
 
 $cookiesToken = !empty($_COOKIE['adminLogin']) ? (string) $_COOKIE['adminLogin'] : '';
 if (strlen($cookiesToken) > 100) {

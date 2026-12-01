@@ -77,4 +77,42 @@ if (!function_exists('env')) {
     }
 }
 
+if (!function_exists('iciuk_is_https')) {
+    function iciuk_is_https(): bool
+    {
+        if (!empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off') {
+            return true;
+        }
+        if (!empty($_SERVER['HTTP_X_FORWARDED_PROTO'])
+            && strtolower((string) $_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https') {
+            return true;
+        }
+        if (!empty($_SERVER['HTTP_X_FORWARDED_SSL'])
+            && strtolower((string) $_SERVER['HTTP_X_FORWARDED_SSL']) === 'on') {
+            return true;
+        }
+
+        return false;
+    }
+}
+
+if (!function_exists('iciuk_resolve_app_url')) {
+    function iciuk_resolve_app_url(): string
+    {
+        $appUrl = env('APP_URL');
+        if (!empty($appUrl)) {
+            return rtrim($appUrl, '/') . '/';
+        }
+
+        $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+        if (stripos($host, 'localhost') !== false || strncmp($host, '127.0.0.1', 9) === 0) {
+            return 'http://' . $host . '/iciuk/';
+        }
+
+        $scheme = iciuk_is_https() ? 'https' : 'http';
+
+        return $scheme . '://' . $host . '/';
+    }
+}
+
 iciuk_load_env();

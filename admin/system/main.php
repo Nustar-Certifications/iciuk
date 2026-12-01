@@ -7,6 +7,19 @@
  */
 require_once __DIR__ . '/env.php';
 
+$iciukSessionSecure = iciuk_is_https();
+if (PHP_VERSION_ID >= 70300) {
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/',
+        'secure' => $iciukSessionSecure,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+} else {
+    session_set_cookie_params(0, '/', '', $iciukSessionSecure, true);
+}
+
 session_start();
 date_default_timezone_set("Asia/Kolkata");
 
@@ -22,18 +35,7 @@ function createToken($length = 12) {
 }
 
 //include files
-$appUrl = env('APP_URL');
-if (empty($appUrl)) {
-    if (!empty($_SERVER['HTTP_HOST']) && stripos($_SERVER['HTTP_HOST'], 'localhost') !== false) {
-        $appUrl = 'http://localhost/iciuk/';
-    } else {
-        $appUrl = 'https://ici-uk.com/';
-    }
-}
-if (substr($appUrl, -1) !== '/') {
-    $appUrl .= '/';
-}
-define('base_url', $appUrl);
+define('base_url', iciuk_resolve_app_url());
 require_once 'db.php';
 $current_url = @$_SERVER['PHP_SELF'];
 $current_page = basename($current_url);
@@ -41,7 +43,7 @@ if ($current_page === 'login.php' && empty($_COOKIE['adminLogin'])) {
     setcookie('adminLogin', createToken(16), [
         'expires' => time() + 86400 * 30,
         'path' => '/',
-        'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'secure' => $iciukSessionSecure,
         'httponly' => true,
         'samesite' => 'Lax',
     ]);
