@@ -327,6 +327,33 @@ img.pull-left {
 .header__logo {
 	float: left;
 }
+.header__logo-brand {
+	display: inline-block;
+	vertical-align: middle;
+}
+.header__logo-text {
+	display: block;
+	font-family: Helvetica, Arial, sans-serif;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.2;
+	color: #fff;
+	text-transform: uppercase;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.header__logo-tagline {
+	display: block;
+	margin-top: 5px;
+	font-family: Helvetica, Arial, sans-serif;
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.2;
+	color: #fff;
+	text-transform: none;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+}
 .header-contacts {
 	float: right;
 }

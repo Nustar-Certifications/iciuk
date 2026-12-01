@@ -87,3 +87,21 @@ blockquote,
 	box-shadow: 0 4px 0 0 #0082c6;
 }
 
+.header-main__inner a.header__logo,
+.header-main__inner a.header__logo:hover,
+.header-main__inner a.header__logo:focus,
+.header-main__inner a.header__logo:visited,
+.header-main__inner a.header__logo:active,
+.header-main__inner .header__logo-text,
+.header-main__inner .header__logo-tagline {
+	color: #fff !important;
+	background-color: transparent !important;
+	text-decoration: none;
+}
+
+.header-main__inner a.header__logo .header__logo-text::selection,
+.header-main__inner a.header__logo .header__logo-tagline::selection {
+	background: rgba(255, 255, 255, 0.35);
+	color: #fff;
+}
+
