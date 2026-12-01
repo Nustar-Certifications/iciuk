@@ -1,24 +1,27 @@
 <?php
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-require_once 'main.php';
-if (isset($_SESSION['username']) && !empty($_SESSION['username']) && isset($_SESSION['password']) && !empty($_SESSION['password'])) {
-    $username = $_SESSION['username'];
-    $password = $_SESSION['password'];
-    $cookiesToken = isset($_COOKIE['adminLogin']) ? $_COOKIE['adminLogin'] : '';
-    $q = "SELECT username , password FROM r_control where username='$username' && password='$password' limit 1";
-    $r = mysqli_query($con, $q);
-    $isUserExist = mysqli_num_rows($r);
-    if ($isUserExist == 0) {
-  
-        header('Location:' . base_url . 'admin/login.php');
-        exit();
+
+require_once __DIR__ . '/db_stmt.php';
+
+$adminId = isset($_SESSION['admin_id']) ? (int) $_SESSION['admin_id'] : 0;
+$username = isset($_SESSION['username']) ? (string) $_SESSION['username'] : '';
+
+if ($adminId < 1 || $username === '') {
+    header('Location:' . base_url . 'admin/login.php');
+    exit();
+}
+
+$row = iciuk_stmt_fetch_assoc(
+    $con,
+    'SELECT id FROM r_control WHERE id = ? AND username = ? LIMIT 1',
+    'is',
+    [$adminId, $username]
+);
+
+if ($row === null) {
+    $_SESSION = [];
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        session_destroy();
     }
-} else {
-    
     header('Location:' . base_url . 'admin/login.php');
     exit();
 }

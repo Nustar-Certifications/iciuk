@@ -1,35 +1,45 @@
 <?php
 
 require_once '../admin/system/main.php';
+require_once '../admin/system/db_stmt.php';
 
+header('Content-Type: application/json; charset=UTF-8');
 
-if(isset($_POST['certificationNumber']) && !empty($_POST['certificationNumber']) && isset($_POST['companyName']) && !empty($_POST['companyName'])){
-    $certificationNumber=$_POST['certificationNumber'];
-    $companyName=$_POST['companyName'];
-    if(isset($_POST['address'])){
-        $address=$_POST['address'];
-    }else{
-        $address='';
-    }
-    if(isset($_POST['scheme'])){
-        $scheme=$_POST['scheme'];
-    }else{
-        $scheme='';
-    }
-    if(isset($_POST['validTill'])){
-        $validTill=explode('/', $_POST['validTill']);
-        $validTill = $validTill[2] . "-" . $validTill[1] . "-" . $validTill[0];
+if (
+    empty($_POST['certificationNumber'])
+    || empty($_POST['companyName'])
+) {
+    exit();
+}
 
-    }else{
-        $validTill='';
+$certificationNumber = trim((string) $_POST['certificationNumber']);
+$companyName = trim((string) $_POST['companyName']);
+$address = isset($_POST['address']) ? trim((string) $_POST['address']) : '';
+$scheme = isset($_POST['scheme']) ? trim((string) $_POST['scheme']) : '';
+$validTill = '';
+
+if (!empty($_POST['validTill'])) {
+    $parts = explode('/', (string) $_POST['validTill']);
+    if (count($parts) === 3) {
+        $validTill = $parts[2] . '-' . $parts[1] . '-' . $parts[0];
     }
-    $createdOn=date('Y/m/d h:i:s', time());
-    $addCertificationQ="INSERT r_certification (certificationNumber,companyName,address,scheme,validTill,createdOn) VALUES('$certificationNumber','$companyName','$address','$scheme','$validTill','$createdOn')";
-    if(mysqli_query($con,$addCertificationQ)){
-        $json=array('status'=>true,'message'=>'Certification added sucessfully' ,'dialogMsg'=>'Certification added sucessfully ','redirect'=>base_url.'admin/certified-client-add.php');
-    }else{
-        $json=array('status'=>false,'message'=>'Fail to add certification please try later');
-    }
-    echo json_encode($json);
-        
+}
+
+$createdOn = date('Y-m-d H:i:s');
+$ok = iciuk_stmt_execute(
+    $con,
+    'INSERT INTO r_certification (certificationNumber, companyName, address, scheme, validTill, createdOn) VALUES (?, ?, ?, ?, ?, ?)',
+    'ssssss',
+    [$certificationNumber, $companyName, $address, $scheme, $validTill, $createdOn]
+);
+
+if ($ok) {
+    echo json_encode([
+        'status' => true,
+        'message' => 'Certification added sucessfully',
+        'dialogMsg' => 'Certification added sucessfully',
+        'redirect' => base_url . 'admin/certified-client-add.php',
+    ]);
+} else {
+    echo json_encode(['status' => false, 'message' => 'Fail to add certification please try later']);
 }

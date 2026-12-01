@@ -1,5 +1,5 @@
--- Run on server (phpMyAdmin) after importing iciuk_db / iciuk_ici data
--- Admin: iciuk@gmail.com / Ici@#$321Uk (stored as SHA1)
+-- Run on server (phpMyAdmin) after importing iciuk_db / iciuk data.
+-- Replace USERNAME and run: SELECT SHA1('your-new-password'); then paste the hash below.
 
 UPDATE `r_control`
 SET

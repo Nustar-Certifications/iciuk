@@ -10,6 +10,27 @@
   </FilesMatch>
 </IfModule>
 
+<IfModule mod_authz_core.c>
+  <FilesMatch "(?i)ssp\.php$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+  <FilesMatch "(?i)ssp\.php$">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^index\.html$ index.php [R=301,L,NC]
+  RewriteRule ^([^./]+)\.html$ $1.php [R=301,L,NC]
+  RewriteRule ^UL_MARKING1\.html$ UL_MARKING.php [R=301,L,NC]
+</IfModule>
+
+DirectoryIndex index.php index.html
+
 # php -- BEGIN cPanel-generated handler, do not edit
 # Set the “ea-php74” package as the default “PHP” programming language.
 <IfModule mime_module>

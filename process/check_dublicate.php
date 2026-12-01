@@ -1,34 +1,43 @@
 <?php
 
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 require_once '../admin/system/main.php';
+require_once '../admin/system/db_stmt.php';
+
+header('Content-Type: application/json; charset=UTF-8');
+
 if (isset($_GET['certificationNumber'])) {
-    $certificationNumber = $_GET['certificationNumber'];
-    $q = "SELECT certificationNumber FROM r_certification where certificationNumber='$certificationNumber'";
-    $r = mysqli_query($con, $q);
-    $isExist = mysqli_num_rows($r);
-    if ($isExist == 1) {
-        $valid = $certificationNumber . " is already in assinged !!";
-    } else {
-        $valid = true;
+    $certificationNumber = trim((string) $_GET['certificationNumber']);
+    if (strlen($certificationNumber) > 120) {
+        $certificationNumber = substr($certificationNumber, 0, 120);
     }
-    echo json_encode($valid);
-    
+    $row = iciuk_stmt_fetch_assoc(
+        $con,
+        'SELECT certificationNumber FROM r_certification WHERE certificationNumber = ? LIMIT 1',
+        's',
+        [$certificationNumber]
+    );
+    if ($row !== null) {
+        echo json_encode($certificationNumber . ' is already in assinged !!');
+    } else {
+        echo json_encode(true);
+    }
+    exit();
 }
+
 if (isset($_GET['companyName'])) {
-    $companyName = $_GET['companyName'];
-    $q = "SELECT companyName FROM r_certification where companyName='$companyName'";
-    $r = mysqli_query($con, $q);
-    $isExist = mysqli_num_rows($r);
-    if ($isExist == 1) {
-        $valid = $companyName . " is already in added !!";
-    } else {
-        $valid = true;
+    $companyName = trim((string) $_GET['companyName']);
+    if (strlen($companyName) > 200) {
+        $companyName = substr($companyName, 0, 200);
     }
-    echo json_encode($valid);
-    exit;
+    $row = iciuk_stmt_fetch_assoc(
+        $con,
+        'SELECT companyName FROM r_certification WHERE companyName = ? LIMIT 1',
+        's',
+        [$companyName]
+    );
+    if ($row !== null) {
+        echo json_encode($companyName . ' is already in added !!');
+    } else {
+        echo json_encode(true);
+    }
 }

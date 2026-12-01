@@ -16,7 +16,7 @@ function createToken($length = 12) {
     $charactersLength = strlen($characters);
     $randomString = '';
     for ($i = 0; $i < $length; $i++) {
-        $randomString .= $characters[rand(0, $charactersLength - 1)];
+        $randomString .= $characters[random_int(0, $charactersLength - 1)];
     }
     return $randomString;
 }
@@ -38,9 +38,15 @@ require_once 'db.php';
 $current_url = @$_SERVER['PHP_SELF'];
 $current_page = basename($current_url);
 if ($current_page === 'login.php' && empty($_COOKIE['adminLogin'])) {
-    setcookie('adminLogin', createToken(16), time() + 86400 * 30, '/');
+    setcookie('adminLogin', createToken(16), [
+        'expires' => time() + 86400 * 30,
+        'path' => '/',
+        'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
 }
-if ($current_page != 'login.php') {
+if (!in_array($current_page, ['login.php', 'logout.php'], true)) {
     require_once 'session_check.php';
 }
 

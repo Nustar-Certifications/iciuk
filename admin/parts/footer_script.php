@@ -13,4 +13,5 @@
 
 <!-- form validation -->
 <script src="<?php echo base_url;?>assets/admin/js/validator.js"></script>
+<script>window.ICIUK_BASE_URL = <?php echo json_encode(base_url, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>;</script>
 <script src="<?php echo base_url;?>assets/admin/js/main.js"></script>

@@ -1,36 +1,48 @@
 <?php
 
-/* 
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 require_once '../admin/system/db.php';
-if(isset($_POST['certificationNumber']) && !empty($_POST['certificationNumber'])){
-    $certificationNumber=$_POST['certificationNumber'];
-    $q="SELECT * FROM r_certification where certificationNumber='$certificationNumber' limit 1";
-    $runQ=  mysqli_query($con, $q);
-    $fetchData=mysqli_fetch_assoc($runQ);
-    if($fetchData!=null){
-        $json=array('status'=>true,'message'=>$fetchData);
-    }else{
-        $json=array('status'=>false,'message'=>'No result found');
+require_once '../admin/system/db_stmt.php';
+
+header('Content-Type: application/json; charset=UTF-8');
+
+$json = ['status' => false, 'message' => 'Please Fill your company name or certification number for result'];
+
+function iciuk_search_limit(string $value, int $max = 120): string
+{
+    $value = trim($value);
+    if (strlen($value) > $max) {
+        $value = substr($value, 0, $max);
     }
-    
+
+    return $value;
 }
-if(isset($_POST['companyName']) && !empty($_POST['companyName'])){
-    $companyName=$_POST['companyName'];
-    $q="SELECT * FROM r_certification where companyName='$companyName' limit 1";
-    $runQ=  mysqli_query($con, $q);
-    $fetchData=mysqli_fetch_assoc($runQ);
-    if($fetchData!=null){
-        $json=array('status'=>true,'message'=>$fetchData);
-    }else{
-        $json=array('status'=>false,'message'=>'No result found');
+
+if (isset($_POST['certificationNumber']) && $_POST['certificationNumber'] !== '') {
+    $certificationNumber = iciuk_search_limit((string) $_POST['certificationNumber']);
+    $fetchData = iciuk_stmt_fetch_assoc(
+        $con,
+        'SELECT * FROM r_certification WHERE certificationNumber = ? LIMIT 1',
+        's',
+        [$certificationNumber]
+    );
+    if ($fetchData !== null) {
+        $json = ['status' => true, 'message' => $fetchData];
+    } else {
+        $json = ['status' => false, 'message' => 'No result found'];
+    }
+} elseif (isset($_POST['companyName']) && $_POST['companyName'] !== '') {
+    $companyName = iciuk_search_limit((string) $_POST['companyName']);
+    $fetchData = iciuk_stmt_fetch_assoc(
+        $con,
+        'SELECT * FROM r_certification WHERE companyName = ? LIMIT 1',
+        's',
+        [$companyName]
+    );
+    if ($fetchData !== null) {
+        $json = ['status' => true, 'message' => $fetchData];
+    } else {
+        $json = ['status' => false, 'message' => 'No result found'];
     }
 }
 
-if(isset($_POST['companyName']) && empty($_POST['companyName']) && isset($_POST['certificationNumber']) && empty($_POST['certificationNumber'])){
-    $json=array('status'=>false,'message'=>'Please Fill your company name or certification number for result');
-}
 echo json_encode($json);

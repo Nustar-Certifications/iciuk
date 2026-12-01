@@ -1,34 +1,61 @@
 <?php
 
 require_once '../admin/system/main.php';
+require_once '../admin/system/db_stmt.php';
+require_once '../admin/system/auth.php';
 
- 
+header('Content-Type: application/json; charset=UTF-8');
 
-//check for post variable
-if(isset($_POST['username']) && !empty($_POST['username']) && !empty($_POST['password']) && isset($_POST['password'])){
-    $username=mysqli_real_escape_string($con, trim($_POST['username']));
-    $passwordHash=sha1($_POST['password']);
-    $passwordEsc=mysqli_real_escape_string($con, $passwordHash);
-    $q="SELECT username , password FROM r_control WHERE username='$username' AND password='$passwordEsc' LIMIT 1";
-    $r=mysqli_query($con,$q);
-    $isUserExist=mysqli_num_rows($r);
-    if($isUserExist==1){
-        //update user logged in time
-        $cookiesToken = !empty($_COOKIE['adminLogin']) ? mysqli_real_escape_string($con, $_COOKIE['adminLogin']) : '';
-        $currentTime=date('Y/m/d h:i:s', time());
-        $updateQ="UPDATE r_control SET lastLogin='$currentTime', cookiesToken='$cookiesToken' WHERE username='$username' AND password='$passwordEsc' LIMIT 1";
-        mysqli_query($con,$updateQ);
-        $_SESSION['username']=$username;
-        $_SESSION['password']=$passwordHash;
-        $json=array('status'=>true,'message'=>'logged in' ,'dialogMsg'=>'Welcome admin please wait for dashboard','redirect'=>base_url.'admin');
-    }else{
-        $json=array('status'=>false,'message'=>'Invalid username or password');
-    }
-    
-}else{
-    $json=array('status'=>false,'message'=>'Unauthorise fields are required');
+if (
+    !isset($_POST['username'], $_POST['password'])
+    || trim((string) $_POST['username']) === ''
+    || (string) $_POST['password'] === ''
+) {
+    echo json_encode(['status' => false, 'message' => 'Unauthorise fields are required']);
+    exit();
 }
-echo json_encode($json);
 
+$username = trim((string) $_POST['username']);
+if (strlen($username) > 30) {
+    echo json_encode(['status' => false, 'message' => 'Invalid username or password']);
+    exit();
+}
 
-    
+$row = iciuk_stmt_fetch_assoc(
+    $con,
+    'SELECT id, username, password FROM r_control WHERE username = ? LIMIT 1',
+    's',
+    [$username]
+);
+
+if ($row === null || !iciuk_password_matches($row['password'], (string) $_POST['password'])) {
+    echo json_encode(['status' => false, 'message' => 'Invalid username or password']);
+    exit();
+}
+
+iciuk_upgrade_password_if_legacy($con, (int) $row['id'], $row['password'], (string) $_POST['password']);
+
+$cookiesToken = !empty($_COOKIE['adminLogin']) ? (string) $_COOKIE['adminLogin'] : '';
+if (strlen($cookiesToken) > 100) {
+    $cookiesToken = substr($cookiesToken, 0, 100);
+}
+
+$currentTime = date('Y-m-d H:i:s');
+iciuk_stmt_execute(
+    $con,
+    'UPDATE r_control SET lastLogin = ?, cookiesToken = ? WHERE id = ? LIMIT 1',
+    'ssi',
+    [$currentTime, $cookiesToken, (int) $row['id']]
+);
+
+session_regenerate_id(true);
+$_SESSION['admin_id'] = (int) $row['id'];
+$_SESSION['username'] = $row['username'];
+unset($_SESSION['password']);
+
+echo json_encode([
+    'status' => true,
+    'message' => 'logged in',
+    'dialogMsg' => 'Welcome admin please wait for dashboard',
+    'redirect' => base_url . 'admin',
+]);

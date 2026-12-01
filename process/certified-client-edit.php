@@ -1,88 +1,90 @@
 <?php
 
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 require_once '../admin/system/main.php';
+require_once '../admin/system/db_stmt.php';
 
-if (isset($_POST['method']) && $_POST['method'] == 'singleDetail') {
-    if (isset($_POST['id']) && !empty($_POST['id'])) {
-        $id = $_POST['id'];
-        $q = "SELECT * FROM r_certification where id='$id'";
-        $r = mysqli_query($con, $q);
-        $data = mysqli_fetch_assoc($r);
-        if ($data != null) {
-            $json = array('status' => true, 'message' => $data);
+header('Content-Type: application/json; charset=UTF-8');
+
+$json = ['status' => false, 'message' => 'Invalid Request'];
+
+if (isset($_POST['method']) && $_POST['method'] === 'singleDetail') {
+    $id = filter_var($_POST['id'] ?? null, FILTER_VALIDATE_INT);
+    if ($id) {
+        $data = iciuk_stmt_fetch_assoc(
+            $con,
+            'SELECT * FROM r_certification WHERE id = ? LIMIT 1',
+            'i',
+            [$id]
+        );
+        if ($data !== null) {
+            $json = ['status' => true, 'message' => $data];
         } else {
-            $json = array('status' => false, 'message' => 'no result found');
+            $json = ['status' => false, 'message' => 'no result found'];
         }
-    } else {
-        $json = array('status' => false, 'message' => 'Invalid Request');
     }
 }
 
-if (isset($_POST['method']) && $_POST['method'] == 'update') {
-    if (!empty($_POST['id'])) {
-        $id = $_POST['id'];
+if (isset($_POST['method']) && $_POST['method'] === 'update') {
+    $id = filter_var($_POST['id'] ?? null, FILTER_VALIDATE_INT);
+    if ($id) {
+        $certificationNumber = trim((string) ($_POST['certificationNumber'] ?? ''));
+        $companyName = trim((string) ($_POST['companyName'] ?? ''));
+        $address = trim((string) ($_POST['address'] ?? ''));
+        $scheme = trim((string) ($_POST['scheme'] ?? ''));
 
-        $certificationNumber = $_POST['certificationNumber'];
-        //check certification number dublicate
-        $q = "SELECT certificationNumber FROM r_certification where certificationNumber='$certificationNumber'";
-        $r = mysqli_query($con, $q);
-        $iscertificationNumberExist = mysqli_num_rows($r);
-        if($iscertificationNumberExist>1){
-            $json = array('status'=>false,'message'=>$certificationNumber.' already assign please try other');
-            echo json_encode($json);
-            exit;
+        $dupCert = iciuk_stmt_count(
+            $con,
+            'SELECT COUNT(*) AS cnt FROM r_certification WHERE certificationNumber = ? AND id <> ?',
+            'si',
+            [$certificationNumber, $id]
+        );
+        if ($dupCert > 0) {
+            echo json_encode(['status' => false, 'message' => $certificationNumber . ' already assign please try other']);
+            exit();
         }
 
-
-        $companyName = $_POST['companyName'];
-        //check company name repeat
-        $q1 = "SELECT companyName FROM r_certification where companyName='$companyName'";
-        $r1 = mysqli_query($con, $q1);
-        $iscompanyNameNumberExist = mysqli_num_rows($r1);
-        if($iscompanyNameNumberExist>1){
-            $json = array('status'=>false,'message'=>$iscompanyNameNumberExist.' already assign please try other');
-            echo json_encode($json);
-            exit;
+        $dupCompany = iciuk_stmt_count(
+            $con,
+            'SELECT COUNT(*) AS cnt FROM r_certification WHERE companyName = ? AND id <> ?',
+            'si',
+            [$companyName, $id]
+        );
+        if ($dupCompany > 0) {
+            echo json_encode(['status' => false, 'message' => $companyName . ' already assign please try other']);
+            exit();
         }
-        
-        
-        $address = $_POST['address'];
-        $scheme = $_POST['scheme'];
-        $validTill=explode('/', $_POST['validTill']);
-        $validTill = $validTill[2] . "-" . $validTill[1] . "-" . $validTill[0];
 
-       
-        $updatedOn = date('Y/m/d h:i:s', time());
-        $q = "UPDATE r_certification set certificationNumber='$certificationNumber', companyName='$companyName',address='$address', scheme='$scheme', validTill='$validTill', updatedOn='$updatedOn' where id='$id'";
-        $r = mysqli_query($con, $q);
-        if ($r) {
-            $json = array('status' => true, 'message' => 'Certification updated, Thank you for update certification');
-        } else {
-            $json = array('status' => false, 'message' => 'something went wromg please try later');
+        $validTill = '';
+        if (!empty($_POST['validTill'])) {
+            $parts = explode('/', (string) $_POST['validTill']);
+            if (count($parts) === 3) {
+                $validTill = $parts[2] . '-' . $parts[1] . '-' . $parts[0];
+            }
         }
-    } else {
-        $json = array('status' => false, 'message' => 'Invalid Request');
+
+        $updatedOn = date('Y-m-d H:i:s');
+        $ok = iciuk_stmt_execute(
+            $con,
+            'UPDATE r_certification SET certificationNumber = ?, companyName = ?, address = ?, scheme = ?, validTill = ?, updatedOn = ? WHERE id = ?',
+            'ssssssi',
+            [$certificationNumber, $companyName, $address, $scheme, $validTill, $updatedOn, $id]
+        );
+        $json = $ok
+            ? ['status' => true, 'message' => 'Certification updated, Thank you for update certification']
+            : ['status' => false, 'message' => 'something went wromg please try later'];
     }
 }
 
-if (isset($_POST['method']) && $_POST['method'] == 'delete') {
-    if (!empty($_POST['cId'])) {
-        $id = $_POST['cId'];
-        $q = "DELETE FROM r_certification where id='$id'";
-
-        $r = mysqli_query($con, $q);
-        if (true) {
-            $json = array('status' => true, 'message' => $id . ' has been deleted');
-        } else {
-            $json = array('status' => false, 'message' => 'Something went wrong please try later');
-        }
+if (isset($_POST['method']) && $_POST['method'] === 'delete') {
+    $id = filter_var($_POST['cId'] ?? null, FILTER_VALIDATE_INT);
+    if ($id) {
+        $ok = iciuk_stmt_execute($con, 'DELETE FROM r_certification WHERE id = ?', 'i', [$id]);
+        $json = $ok
+            ? ['status' => true, 'message' => $id . ' has been deleted']
+            : ['status' => false, 'message' => 'Something went wrong please try later'];
     } else {
-        $json = array('status' => false, 'message' => 'Invalid Delete Request');
+        $json = ['status' => false, 'message' => 'Invalid Delete Request'];
     }
 }
+
 echo json_encode($json);
