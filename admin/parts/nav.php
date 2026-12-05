@@ -72,6 +72,12 @@
             <span>View ISO Certificates</span>
           </a>
         </li>
+        <li class="<?php echo $navPage === 'contact-enquiries.php' ? 'active' : ''; ?>">
+          <a href="<?php echo base_url; ?>admin/contact-enquiries.php">
+            <i class="fa fa-envelope"></i>
+            <span>Contact Enquiries</span>
+          </a>
+        </li>
         <li class="<?php echo $navPage === 'trash.php' ? 'active' : ''; ?>">
           <a href="<?php echo base_url; ?>admin/trash.php">
             <i class="fa fa-trash"></i>

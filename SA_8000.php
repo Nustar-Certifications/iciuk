@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -84,7 +84,7 @@
         <div class="container">
           <div class="row">
             <div class="col-xs-12">
-              <div class="header-main__inner clearfix"> <a class="header__logo" href="./"><span class="header__logo-brand"><span class="header__logo-text">INTERNATIONAL CERTIFICATION &amp; INSPECTION UK</span><span class="header__logo-tagline">Unity of Global Quality Services</span></span></a>
+              <div class="header-main__inner clearfix"> <a class="header__logo" href="./"><span class="header__logo-brand"><span class="header__logo-text">INTERNATIONAL CERTIFICATION &amp; INSPECTION UK</span><span class="header__logo-tagline">Unit of Global Quality Services</span></span></a>
                 <div class="header-contacts"> <span class="header-contacts__item">   </span> </span> <span class="header-contacts__item"> <i class="icon icon-envelope-open"></i> <span class="header-contacts__inner"> <span class="header-contacts__title">email us</span> <a class="header-contacts__info" href="javascript:void(0);">info@ici-uk.co</a> </span> </span> </div>
               </div>
             </div>
@@ -489,7 +489,7 @@ ICI UK understands all these issues and can perform the necessary assessment /Im
         <div class="container">
           <div class="row">
             <div class="col-xs-12">
-              <div class="text-center">  © International Certification & Inspection UK. 2026  All rights reserved.  <a href="javascript:void(0);"></a></div>
+              <div class="text-center">  © 2026 International Certification & Inspection UK. All Rights Reserved.  <a href="javascript:void(0);"></a></div>
             </div>
           </div>
         </div>

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
    <head>
       <meta charset="utf-8">
@@ -23,6 +23,7 @@
       <link rel="stylesheet" href="css/bootstrap.min.css">
       <link rel="stylesheet" href="css/font-awesome.min.css">
       <link rel="stylesheet" href="css/style.css">
+      <link rel="stylesheet" href="assets/css/contact-feedback.css?v=1">
       <script src="js/jquery-1.11.3.min.js"></script>
       <script src="js/paccordion.js"></script>
    </head>
@@ -42,7 +43,7 @@
                         <div class="col-xs-12">
                            <div class="header-main__inner clearfix">
                               <a class="header__logo" href="./">
-                              <span class="header__logo-brand"><span class="header__logo-text">INTERNATIONAL CERTIFICATION &amp; INSPECTION UK</span><span class="header__logo-tagline">Unity of Global Quality Services</span></span></a>
+                              <span class="header__logo-brand"><span class="header__logo-text">INTERNATIONAL CERTIFICATION &amp; INSPECTION UK</span><span class="header__logo-tagline">Unit of Global Quality Services</span></span></a>
                               <div class="header-contacts"><span class="header-contacts__item"></span></span> <span class="header-contacts__item"><i class="icon icon-envelope-open"></i><span class="header-contacts__inner"><span class="header-contacts__title">email us</span> <a class="header-contacts__info" href="javascript:void(0);">info@ici-uk.co</a> </span></span></div>
                            </div>
                         </div>
@@ -234,12 +235,6 @@
                               </div>
                            </div>
                            <div class="row field_margin">
-                              <div class="col-md-5 field_text">Number of Employees : </div>
-                              <div class="col-md-7 field_controls">
-                                 <input type="text" placeholder="Number of Employees" name="numberofemployees" class="form-control" />
-                              </div>
-                           </div>
-                           <div class="row field_margin">
                               <div class="col-md-5 field_text">Query : </div>
                               <div class="col-md-7 field_controls">
                                  <textarea placeholder="Query" name="query" class="form-control"></textarea>
@@ -247,13 +242,6 @@
                            </div>
 
 
-                        <div class="row mb-5" style="margin-bottom:10px;">
-                           <div class="col-lg-5"></div>
-                           <div class="col-lg-7">
-                              <div class="g-recaptcha" data-sitekey="6LdQy4cjAAAAAPv5t6XZ0f_5RSj_zkL6ubfrquYc"></div>
-                           </div>
-                         
-                        </div>
 
 
 
@@ -374,7 +362,7 @@
                   <div class="container">
                      <div class="row">
                         <div class="col-xs-12">
-                           <div class="text-center">© International Certification & Inspection UK. 2026  All rights reserved.  <a href="javascript:void(0);"></a></div>
+                           <div class="text-center">© 2026 International Certification & Inspection UK. All Rights Reserved.  <a href="javascript:void(0);"></a></div>
                         </div>
                      </div>
                   </div>
@@ -416,6 +404,104 @@
       <script src="assets/js/cssua.min.js"></script>
       <script src="assets/js/wow.min.js"></script>
       <script src="assets/js/custom.js"></script>
-      <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+      <div id="contact-feedback" class="contact-feedback" hidden aria-hidden="true">
+         <div class="contact-feedback__backdrop" data-contact-feedback-close tabindex="-1" aria-hidden="true"></div>
+         <div class="contact-feedback__dialog" role="dialog" aria-modal="true" aria-labelledby="contact-feedback-title">
+            <button type="button" class="contact-feedback__close" data-contact-feedback-close aria-label="Close">&times;</button>
+            <div class="contact-feedback__icon contact-feedback__icon--success" id="contact-feedback-icon-success" aria-hidden="true">
+               <i class="fa fa-check" aria-hidden="true"></i>
+            </div>
+            <div class="contact-feedback__icon contact-feedback__icon--error" id="contact-feedback-icon-error" aria-hidden="true" hidden>
+               <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+            </div>
+            <h2 id="contact-feedback-title" class="contact-feedback__title">Thank you</h2>
+            <p id="contact-feedback-message" class="contact-feedback__message"></p>
+            <button type="button" class="contact-feedback__btn" data-contact-feedback-close>OK</button>
+         </div>
+      </div>
+
+      <script>
+      (function () {
+         var overlay = document.getElementById('contact-feedback');
+         if (!overlay) {
+            return;
+         }
+
+         var titleEl = document.getElementById('contact-feedback-title');
+         var messageEl = document.getElementById('contact-feedback-message');
+         var iconSuccess = document.getElementById('contact-feedback-icon-success');
+         var iconError = document.getElementById('contact-feedback-icon-error');
+         var lastFocus = null;
+
+         function closeFeedback() {
+            overlay.hidden = true;
+            overlay.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('contact-feedback-open');
+            if (lastFocus && typeof lastFocus.focus === 'function') {
+               lastFocus.focus();
+            }
+         }
+
+         function openFeedback() {
+            lastFocus = document.activeElement;
+            overlay.hidden = false;
+            overlay.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('contact-feedback-open');
+            var closeBtn = overlay.querySelector('.contact-feedback__close');
+            if (closeBtn) {
+               closeBtn.focus();
+            }
+         }
+
+         overlay.querySelectorAll('[data-contact-feedback-close]').forEach(function (el) {
+            el.addEventListener('click', closeFeedback);
+         });
+
+         document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !overlay.hidden) {
+               closeFeedback();
+            }
+         });
+
+         var params = new URLSearchParams(window.location.search);
+         var status = params.get('contact_status');
+         if (!status) {
+            return;
+         }
+
+         if (status === 'success') {
+            var customerName = params.get('name') || '';
+            titleEl.textContent = 'Thank you!';
+            if (customerName) {
+               messageEl.textContent = 'Dear ' + customerName + ', your enquiry has been submitted successfully. Our team will contact you as soon as possible.';
+            } else {
+               messageEl.textContent = 'Your enquiry has been submitted successfully. Our team will contact you as soon as possible.';
+            }
+            iconSuccess.hidden = false;
+            iconError.hidden = true;
+         } else {
+            var reason = params.get('reason') || '';
+            titleEl.textContent = 'Unable to submit';
+            if (reason === 'required') {
+               messageEl.textContent = 'Please fill in company name and a valid email address.';
+            } else if (reason === 'email') {
+               messageEl.textContent = 'Please enter a valid email address.';
+            } else if (reason === 'save') {
+               messageEl.textContent = 'We could not save your enquiry right now. Please try again or email us at info@ici-uk.co.';
+            } else {
+               messageEl.textContent = 'Something went wrong. Please try again.';
+            }
+            iconSuccess.hidden = true;
+            iconError.hidden = false;
+         }
+
+         openFeedback();
+
+         if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+         }
+      })();
+      </script>
    </body>
 </html>
