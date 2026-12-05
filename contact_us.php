@@ -172,9 +172,9 @@
                               </div>
                            </div>
                            <div class="row field_margin">
-                              <div class="col-md-5 field_text">Contact Person : </div>
+                              <div class="col-md-5 field_text">Full Name : </div>
                               <div class="col-md-7 field_controls">
-                                 <input type="text" placeholder="Contact Person" name="phone" class="form-control" />
+                                 <input type="text" placeholder="Full Name" name="phone" class="form-control" />
                               </div>
                            </div>
                            <div class="row field_margin">
